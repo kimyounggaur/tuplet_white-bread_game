@@ -304,7 +304,11 @@ async function loadModel(key) {
   } catch (error) {
     if (token !== generation || !dialog.open || error.name === "AbortError") return;
     removeCurrentModel();
-    showFallback("입체 모형을 열기 어려워 그림으로 보여 드려요. 다른 모형도 골라 보세요.");
+    console.warn("공방 3D 모형을 표시하지 못했습니다.", error);
+    const unavailable = error.message === "WebGL is unavailable";
+    showFallback(unavailable
+      ? "이 기기에서는 3D 보기를 지원하지 않아 그림으로 보여 드려요. 다른 모형도 골라 보세요."
+      : "입체 모형을 열기 어려워 그림으로 보여 드려요. 다른 모형도 골라 보세요.");
   } finally {
     if (pendingFetch === abort) pendingFetch = null;
   }

@@ -86,10 +86,10 @@ function modules() {
 }
 
 function requestRender() {
-  if (!dialog.open || document.hidden || !view || !view.model || pendingFrame) return;
+  if (!dialog.open || document.hidden || !view || view.failed || !view.model || pendingFrame) return;
   pendingFrame = requestAnimationFrame(() => {
     pendingFrame = 0;
-    if (!dialog.open || document.hidden || !view?.model) return;
+    if (!dialog.open || document.hidden || !view?.model || view.failed) return;
     try {
       view.renderer.render(view.scene, view.camera);
       canvas.hidden = false;
@@ -133,11 +133,16 @@ function removeCurrentModel() {
 }
 
 function showFallback(message) {
+  cancelAnimationFrame(pendingFrame);
+  pendingFrame = 0;
   canvas.hidden = true;
   poster.hidden = false;
   status.textContent = message;
   resetButton.disabled = true;
-  if (view) view.controls.enabled = false;
+  if (view) {
+    view.failed = true;
+    view.controls.enabled = false;
+  }
 }
 
 function resize() {
@@ -202,7 +207,7 @@ function createView(THREE, OrbitControls, RoomEnvironment) {
     room.dispose();
     pmrem.dispose();
   }
-  view = { THREE, renderer, scene, camera, controls, environment, model: null, frame: null, initial: null };
+  view = { THREE, renderer, scene, camera, controls, environment, model: null, frame: null, initial: null, failed: false };
   if (typeof ResizeObserver === "function") {
     resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(canvas.parentElement);
@@ -281,6 +286,8 @@ async function loadModel(key) {
     const [THREE, { GLTFLoader }, { OrbitControls }, { RoomEnvironment }] = await modules();
     if (token !== generation || !dialog.open) return;
     if (!view) createView(THREE, OrbitControls, RoomEnvironment);
+    if (view.renderer.getContext().isContextLost()) throw new Error("The graphics context is unavailable");
+    view.failed = false;
     const response = await fetch(`assets/remaster/models/${key}.glb`, { signal: abort.signal });
     if (!response.ok) throw new Error(`Model request failed with status ${response.status}`);
     const buffer = await response.arrayBuffer();
@@ -297,7 +304,11 @@ async function loadModel(key) {
   } catch (error) {
     if (token !== generation || !dialog.open || error.name === "AbortError") return;
     removeCurrentModel();
-    showFallback("입체 모형을 열기 어려워 그림으로 보여 드려요. 다른 모형도 골라 보세요.");
+    console.warn("공방 3D 모형을 표시하지 못했습니다.", error);
+    const unavailable = error.message === "WebGL is unavailable";
+    showFallback(unavailable
+      ? "이 기기에서는 3D 보기를 지원하지 않아 그림으로 보여 드려요. 다른 모형도 골라 보세요."
+      : "입체 모형을 열기 어려워 그림으로 보여 드려요. 다른 모형도 골라 보세요.");
   } finally {
     if (pendingFetch === abort) pendingFetch = null;
   }
@@ -392,6 +403,7 @@ if (exploreButton && dialog && canvas && poster && status && selector && resetBu
   resetButton.addEventListener("click", resetView);
   closeButton.addEventListener("click", () => dialog.close());
   dialog.addEventListener("close", () => {
+    if (dialog.open) return;
     disposeView();
     exploreButton.focus({ preventScroll: true });
   });
@@ -400,7 +412,11 @@ if (exploreButton && dialog && canvas && poster && status && selector && resetBu
     event.preventDefault();
     generation++;
     pendingFetch?.abort();
+    removeCurrentModel();
     showFallback("그림으로 공방을 둘러볼 수 있어요. 닫은 뒤 다시 열어 주세요.");
+  });
+  canvas.addEventListener("webglcontextrestored", () => {
+    if (dialog.open) loadModel(selector.value);
   });
   window.addEventListener("resize", resize);
   document.addEventListener("visibilitychange", () => {

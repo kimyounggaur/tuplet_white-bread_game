@@ -1035,6 +1035,14 @@ button:focus-visible, input:focus-visible, select:focus-visible, canvas:focus-vi
   .title-screen { padding-block: 14px; gap: 9px; }
   .workshop-stage { min-height: 125px; max-height: 29vh; }
 }
+@media (max-height: 759px) {
+  #app[data-mode=free] #board.free-browse.paired {
+    gap: 1px;
+    padding-block: 2px;
+  }
+  #app[data-mode=free] #board.free-browse.paired .mold { height: 17px; }
+  #app[data-mode=free] #board.free-browse.paired .lane { height: 26px; }
+}
 @media (min-width: 1100px) {
   body::before { background: #193e3320; }
   #app { border-inline: 1px solid #e5eadf88; }

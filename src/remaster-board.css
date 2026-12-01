@@ -1,0 +1,132 @@
+/* Rendered bread surfaces stay inside the shared musical length rectangles. */
+.bar,
+.loaf:not(.asmold),
+.intro-loaf {
+  background-color: #edc68d;
+  background-image:
+    linear-gradient(180deg, #fff4d52e 0%, transparent 26%, #98603124 100%),
+    url("assets/remaster/images/objects/bread-surface.webp");
+  background-size: 100% 100%, auto 100%;
+  background-repeat: no-repeat, repeat-x;
+  background-position: center;
+}
+
+.bar {
+  border-color: #a05b30;
+  border-radius: 7px 7px 4px 4px;
+  box-shadow: inset 0 2px 0 #fff2c79c, inset 0 -2px 0 #92502b40, 0 2px 2px #60341626;
+}
+
+.srow[aria-pressed="true"] .bar {
+  outline: 2px solid var(--steel);
+  outline-offset: 1px;
+}
+
+.loaf:not(.asmold) {
+  border-radius: 14px 14px 7px 7px;
+  box-shadow: inset 0 7px 0 #e6a35469, inset 0 -6px 0 #9e623b47, 0 3px 3px #5e391c2e;
+}
+
+.loaf:not(.asmold)::after {
+  border-color: #a5683e;
+  box-shadow: inset 0 0 0 2px #ffe6b96b;
+  z-index: 4;
+}
+
+.loaf.focus:not(.asmold)::after {
+  border-color: var(--steel);
+  box-shadow: inset 0 0 0 2px #f9f7d6;
+}
+
+.loaf:not(.asmold) .slice {
+  background-image: linear-gradient(90deg, #fff8e51a, #fff8e52e 55%, #9f6c2c14);
+  background-size: 100% 100%;
+  background-color: transparent;
+  box-shadow: inset 1px 0 0 #fff7dc8f;
+  color: #342c1f;
+}
+
+.loaf:not(.asmold) .slice:nth-child(even) {
+  background-color: #c8944b17;
+}
+
+.piece-length {
+  position: relative;
+  z-index: 2;
+  max-width: 100%;
+  padding: 1px 3px;
+  border-radius: 4px;
+  background: #fff8e7e6;
+  box-shadow: 0 1px 1px #69402221;
+  font: inherit;
+  line-height: 1.25;
+  pointer-events: none;
+}
+
+.asmold .piece-length {
+  background: transparent;
+  box-shadow: none;
+}
+
+.loaf.on:not(.asmold),
+.loaf.on:not(.asmold) .slice,
+.loaf:not(.asmold) .slice.on {
+  background-color: var(--lit);
+  background-image: linear-gradient(180deg, #fff9be7d, transparent);
+}
+
+.loaf .slice.on .piece-length,
+.loaf.on .piece-length {
+  background-color: #fff9d9;
+  color: #322815;
+}
+
+.loaf .mark {
+  z-index: 3;
+  border-left-color: #254f5b;
+}
+
+.loaf .mark.solid {
+  border-left-color: var(--ink);
+}
+
+.loaf .kc {
+  z-index: 3;
+  background: #fff7ddec;
+  box-shadow: 0 1px 2px #754b2530;
+}
+
+.refrow .loaf {
+  border-radius: 7px 7px 4px 4px;
+}
+
+.intro-screen .intro-loaf {
+  border-color: #a5683e;
+  box-shadow: inset 0 7px 0 #e6a35469, inset 0 -6px 0 #9e623b47, 0 4px 0 #8e5c352e;
+}
+
+.intro-screen .intro-piece:nth-child(even) {
+  background: #c8944b17;
+}
+
+.intro-screen .intro-piece.intro-current {
+  background-color: var(--lit);
+  box-shadow: inset 0 0 0 4px var(--steel);
+}
+
+.intro-screen .intro-mark {
+  border-left-color: #254f5b;
+}
+
+.intro-screen .intro-tap-label {
+  box-shadow: 0 2px 2px #65422426;
+  background-color: #fff8e9f2;
+}
+
+@media (prefers-contrast: more) {
+  .piece-length {
+    background-color: #fff9e9;
+    color: #1a2630;
+    box-shadow: 0 0 0 1px currentColor;
+  }
+}

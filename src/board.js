@@ -75,8 +75,11 @@ function buildBoard(m) {
       const px = (W * lw) / 100 / R / n, pk = beatsKo(div(loafBeats(m.den), F(n)));
       const oldN = previous?.view === "marks" || previous?.view === "fix" ? previous.ns[q] : undefined;
       const recut = animate && m.view === "marks" && oldN !== undefined && oldN !== n;
-      h += `<${tag} class="loaf${m.focus === q ? " focus" : ""}${arrive ? " arrive" : ""}"${m.tap ? ` type="button" data-q="${q}" aria-label="${R > 1 ? q + 1 + "번째 덩이, " : ""}칼집 ${n - 1}번. 누르면 하나 늘어요"` : ""} style="left:${(q / R) * lw}%;width:${lw / R}%">`;
-      if (m.view === "slices" || m.view === "fix") for (let i = 0; i < n; i++) h += `<i class="slice${m.view === "fix" ? " num wrong" : ""}" style="left:${(i / n) * 100}%;width:${100 / n}%;--hue:${hue(i)}">${m.view === "fix" ? i + 1 : px >= 38 ? pk : ""}</i>`;
+      h += `<${tag} class="loaf${m.focus === q ? " focus" : ""}${arrive ? " arrive" : ""}" data-view="${m.view}" data-pieces="${n}"${m.tap ? ` type="button" data-q="${q}" aria-label="${R > 1 ? q + 1 + "번째 덩이, " : ""}칼집 ${n - 1}번. 누르면 하나 늘어요"` : ""} style="left:${(q / R) * lw}%;width:${lw / R}%">`;
+      if (m.view === "slices" || m.view === "fix") for (let i = 0; i < n; i++) {
+        const pieceLabel = m.view === "fix" ? i + 1 : px >= 38 ? pk : "";
+        h += `<i class="slice${m.view === "fix" ? " num wrong" : ""}" style="left:${(i / n) * 100}%;width:${100 / n}%;--hue:${hue(i)}">${pieceLabel === "" ? "" : `<span class="piece-length">${pieceLabel}</span>`}</i>`;
+      }
       if (m.view !== "plain") for (let k = 1; k < n; k++) h += `<b class="mark${m.view === "fix" ? " solid" : recut ? " appear" : ""}" style="left:${(k / n) * 100}%"></b>`;
       if (recut && oldN > n) for (let k = 1; k < oldN; k++) if ((k * n) % oldN !== 0) h += `<b class="mark disappear" aria-hidden="true" style="left:${(k / oldN) * 100}%"></b>`;
       if (m.counts) h += `<em class="kc">칼집 ${n - 1}</em>`;
@@ -110,7 +113,7 @@ function buildComparison(el, rows) {
   rows.forEach((r, i) => {
     const s = specOf(r.loaf, r.n), lw = (TbOf(r.loaf) / span) * 100;
     h += `<p class="cap">${sceneCaption(r)}</p><div class="lane" data-row="${i}" style="width:${lw}%"><div class="loaf${r.mold ? " asmold" : ""}" style="left:0;width:100%">`;
-    for (let k = 0; k < s.n; k++) h += `<i class="slice" style="left:${(k / s.n) * 100}%;width:${100 / s.n}%;--hue:${hue(k)}">${r.mold ? noteKo(s.unitDen) : beatsKo(toBeats(s.piece))}</i>`;
+    for (let k = 0; k < s.n; k++) h += `<i class="slice" style="left:${(k / s.n) * 100}%;width:${100 / s.n}%;--hue:${hue(k)}"><span class="piece-length">${r.mold ? noteKo(s.unitDen) : beatsKo(toBeats(s.piece))}</span></i>`;
     for (let k = 1; k < s.n; k++) h += `<b class="mark" style="left:${(k / s.n) * 100}%"></b>`;
     h += `</div></div>`;
   });

@@ -25,7 +25,7 @@ const sections = [
 const code = sections.map(([name, ...parts], i) => "// == " + (i + 1) + " " + name + " ==\n" + parts.join("\n\n")).join("\n\n");
 const main = '<script id="main">\n(() => {\n"use strict";\nconst $ = (id) => document.getElementById(id);\n\n' + code + '\n\nboot();\n})();\n</script>';
 const html = read("shell.html")
-  .replace("<!-- STYLE -->", () => "<style>\n" + read("style.css") + "\n" + read("extras.css") + "\n" + read("intro.css") + "\n" + read("intro-audio.css") + "\n</style>")
+  .replace("<!-- STYLE -->", () => "<style>\n" + read("style.css") + "\n" + read("extras.css") + "\n" + read("intro.css") + "\n" + read("intro-audio.css") + "\n" + read("remaster.css") + "\n" + read("remaster-board.css") + "\n</style>")
   .replace("<!-- ART -->", () => read("art.html"))
   .replace("<!-- INTRO SCREEN -->", () => read("intro.html"))
   .replace("<!-- EXTRAS SCREENS -->", () => read("extras-screens.html"))

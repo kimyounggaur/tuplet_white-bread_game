@@ -90,7 +90,12 @@
       <span class="time-signature" aria-label="4분의 4박자"><span>4</span><span>4</span></span>
       <h1 id="gameTitle" tabindex="-1">잇단음표 식빵 공방</h1>
     </div>
-    <svg class="workshop-art" viewBox="0 0 640 344" aria-hidden="true"><use href="#workshop"/></svg>
+    <div id="workshopStage" class="workshop-stage">
+      <img id="workshopPoster" src="assets/remaster/images/backgrounds/workshop_wide.webp" alt="청록색 타일과 나무 작업대가 있는 식빵 공방" width="1408" height="792" loading="lazy" decoding="async">
+      <canvas id="workshopCanvas" aria-hidden="true" hidden></canvas>
+      <button id="workshopExplore" class="workshop-explore" type="button" aria-haspopup="dialog">공방 둘러보기</button>
+      <p id="workshopStatus" role="status" hidden></p>
+    </div>
     <p class="title-copy">식빵을 나누고, 조각마다 숨은 리듬을 들어요.</p>
     <div class="screen-actions title-actions">
       <button class="btn pri" id="start" type="button">영업 시작</button>
@@ -101,7 +106,7 @@
         <button class="btn" id="openSettings" type="button"><svg class="i" aria-hidden="true"><use href="#icon-settings"/></svg>설정</button>
       </div>
     </div>
-    <small class="foot title-version">v0.9 검증판</small>
+    <small class="foot title-version">3D 리마스터 · v0.9</small>
   </section>
 
   <section class="screen map-screen" id="mapScr" data-screen="map" aria-labelledby="mapTitle" hidden>
@@ -161,6 +166,20 @@
   <div class="rotate" id="rotate" hidden>세로로 돌려 주세요</div>
 </div>
 
+<dialog id="workshopDialog" class="workshop-dialog" aria-labelledby="modelTitle">
+  <header class="model-head">
+    <h2 id="modelTitle">공방 둘러보기</h2>
+    <button class="btn" id="modelClose" type="button">닫기</button>
+  </header>
+  <label class="model-choice" for="modelSelect">둘러볼 곳 <select id="modelSelect"></select></label>
+  <div class="model-stage">
+    <img id="modelPoster" src="assets/remaster/images/backgrounds/workshop_wide.webp" alt="공방 미리보기" width="960" height="960" decoding="async">
+    <canvas id="modelCanvas" tabindex="0" aria-label="3D 공방. 드래그로 돌리고 휠이나 두 손가락으로 확대해요. 방향키로 회전하고 더하기, 빼기 키로 확대할 수 있어요." hidden></canvas>
+  </div>
+  <p id="modelStatus" class="model-status" role="status">드래그로 돌리고 두 손가락이나 휠로 확대해요.</p>
+  <button class="btn model-reset" id="modelReset" type="button">처음 각도</button>
+</dialog>
 <!-- MAIN -->
+<script type="module" src="src/workshop3d.js"></script>
 </body>
 </html>

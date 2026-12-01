@@ -1,0 +1,252 @@
+/* The bakery palette is shared by the 3D models and the live workbench. */
+:root {
+  --counter: #f2eee5;
+  --panel: #fffcf5;
+  --line: #d6cab5;
+  --ink: #203b3a;
+  --ink-2: #536660;
+  --board: #eddbbc;
+  --board-edge: #b48a61;
+  --crust: #96623f;
+  --crumb: #f7e5bd;
+  --crumb-2: #edd8ac;
+  --steel: #236462;
+  --steel-soft: #e0ece5;
+  --paper: #fff9ec;
+  --ink-shadow: #193e3320;
+}
+body {
+  background: #c1d3c7 url("assets/remaster/images/backgrounds/workshop_wide.webp") center / cover fixed;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: #193e3347;
+  pointer-events: none;
+}
+#app {
+  height: 100dvh;
+  isolation: isolate;
+  background: linear-gradient(#f8f4ebf7, #f2eee5fc);
+  box-shadow: 0 0 70px #183c3947;
+}
+.hud {
+  border-bottom: 1px solid var(--line);
+}
+.hud strong { color: var(--steel); }
+.icon, .btn, .mini, .chip, .sq, .lab {
+  border-radius: 12px;
+  box-shadow: 0 2px 0 #8c664423;
+}
+.btn.pri, .pad {
+  background: linear-gradient(160deg, #357a75, #215a58);
+  border-color: #174d49;
+  box-shadow: 0 3px 0 #123e3b;
+}
+.btn.pri:disabled {
+  background: #e9e9df;
+  border-color: var(--line);
+  box-shadow: none;
+}
+button:focus-visible, input:focus-visible, select:focus-visible, canvas:focus-visible {
+  outline: 3px solid #b06c25;
+  outline-offset: 3px;
+}
+.order {
+  border-color: #c9b596;
+  background: linear-gradient(105deg, #fffcf5, #f8efd9);
+  box-shadow: 0 3px 0 #b7976726;
+}
+.order .tag {
+  background: #e4eee3;
+  border: 1px solid #b8cebf;
+}
+.shelf {
+  background: #fffcf4;
+  border-color: #c9b596;
+  box-shadow: 0 3px 0 #b7976726;
+}
+.srow[aria-pressed="true"] { box-shadow: inset 3px 0 var(--steel); }
+.readout-row {
+  background: #fffcf5;
+  border: 1px solid #ded2bf;
+  border-radius: 12px;
+  padding-inline: 5px;
+}
+.readout-timer { width: 40px; height: 40px; }
+.pad-timer { width: 36px; height: 36px; }
+.coach-timer { width: 36px; height: 36px; }
+.readout.good { color: #236043; }
+.readout.bad { color: #a13c2b; }
+.screen {
+  background: #f3efe5;
+}
+.screen-head, .extras-head { color: var(--ink); }
+.title-screen {
+  gap: clamp(10px, 1.7vh, 18px);
+  background: radial-gradient(ellipse at 50% 18%, #fffdf5, transparent 65%), #eaf0e5;
+  overflow-y: auto;
+}
+.shop-sign {
+  max-width: 560px;
+  border-radius: 6px;
+  border: 1px solid #244d43;
+  background: #245c56;
+  padding: clamp(13px, 2vh, 22px) 10px;
+  box-shadow: inset 0 0 0 4px #245c56, inset 0 0 0 5px #cab585, 0 4px 0 #163d3436;
+}
+.screen .shop-sign h1 {
+  color: #fff5d9;
+  font-size: clamp(22px, 5.6vw, 36px);
+  letter-spacing: -.055em;
+}
+.time-signature {
+  border-color: #d1bd89;
+  background: transparent;
+  color: #f5dc9e;
+}
+.workshop-stage {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  aspect-ratio: 16 / 9;
+  flex: none;
+  min-height: 150px;
+  max-height: 34vh;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #e9e2d1;
+  box-shadow: 0 9px 24px #31534b1c;
+}
+.workshop-stage > img, .workshop-stage > canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
+.workshop-explore {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  min-height: 44px;
+  border: 1px solid #9a875f;
+  border-radius: 12px;
+  padding: 7px 14px;
+  color: #204e48;
+  background: #fffcf4f2;
+  font-size: 14px;
+  font-weight: 750;
+  box-shadow: 0 3px 14px #23473924;
+}
+.title-actions { max-width: 560px; }
+.title-secondary .i { width: 25px; height: 25px; vertical-align: middle; }
+.title-copy { max-width: 560px; font-size: clamp(14px, 3.65vw, 16px); }
+.title-version { font-size: 12px; }
+.map-screen {
+  background: linear-gradient(#f4f3e9ef, #edf0e2ed), url("assets/remaster/images/backgrounds/workshop_mobile.webp") center / cover;
+}
+.day-map { padding-block: 12px; }
+.day-card { background: #fffdf5f5; border-color: #c8bc9f; }
+.day-card.suggested {
+  background: #deebe0;
+  border-color: var(--steel);
+  box-shadow: inset 4px 0 var(--steel), 0 3px 0 #305b4130;
+}
+.day-level { background: #f1e7d0; }
+.close-screen { background: linear-gradient(145deg, #fefaf0, #e8eee0); }
+.close-timer { width: 64px; height: 64px; }
+.sound-screen {
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 38%, #fffcf3, #e8ede0);
+  text-align: center;
+}
+.sound-timer { width: min(176px, 40vw); }
+.sound-screen .screen-actions { flex-wrap: wrap; justify-content: center; width: 100%; }
+.sound-screen .screen-actions > .btn { flex: 1 1 105px; }
+.intro-screen {
+  background: linear-gradient(160deg, #fefbf2, #e7ede0);
+}
+.intro-timer { width: 68px; height: 68px; }
+.intro-board { border-color: #bc976b; background-color: #ead5b3; }
+.intro-eyebrow { color: #52715d; }
+.book-cover { width: 58px; height: 46px; }
+.recipe-card {
+  background: linear-gradient(#fffdf5, #f6edda);
+  border-color: #c8b992;
+  box-shadow: 0 4px 0 #bca77c26;
+}
+.recipe-card.locked {
+  background: #eae8dd;
+  color: #62695e;
+}
+.recipe-card.locked::after {
+  content: "";
+  height: 45px;
+  background: url("assets/remaster/images/ui/recipe_card.webp") center / contain no-repeat;
+  filter: grayscale(1);
+  opacity: .28;
+}
+.settings-list { --panel: #fffcf5; }
+.workshop-dialog {
+  width: min(720px, calc(100% - 24px));
+  max-height: calc(100dvh - 24px);
+  padding: 18px;
+  border: 1px solid #b7ac8b;
+  border-radius: 22px;
+  color: var(--ink);
+  background: #f5f1e7;
+  box-shadow: 0 16px 80px #142f3866;
+}
+.workshop-dialog::backdrop { background: #183a3dc9; }
+.model-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.model-head h2 { font-size: 22px; margin: 0; }
+.model-head .btn { min-height: 44px; min-width: 60px; }
+.model-choice { display: flex; align-items: center; gap: 10px; margin-block: 14px; font-size: 14px; font-weight: 750; }
+.model-choice select {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  font: inherit;
+  color: inherit;
+  background: #fffbef;
+  border: 1px solid #b7b69d;
+  border-radius: 9px;
+  padding: 8px;
+}
+.model-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(220px, 54dvh, 520px);
+  overflow: hidden;
+  border-radius: 16px;
+  background: radial-gradient(ellipse at 50% 35%, #fffbef, #dfdfcc);
+}
+.model-stage img, .model-stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.model-stage canvas { touch-action: none; }
+.model-status { font-size: 14px; line-height: 1.5; margin-block: 12px; }
+.model-reset { min-height: 44px; padding-inline: 18px; }
+@media (max-width: 359px) {
+  .intro-timer { width: 50px; height: 50px; }
+  .title-secondary .i { width: 19px; height: 19px; margin-right: 2px; }
+  .model-head h2 { font-size: 19px; }
+  .workshop-dialog { padding: 12px; }
+}
+@media (max-height: 619px) {
+  .readout-timer { width: 29px; height: 29px; }
+  .readout-row { padding-inline: 3px; }
+  .close-timer { width: 44px; height: 44px; }
+  .title-screen { padding-block: 14px; gap: 9px; }
+  .workshop-stage { min-height: 125px; max-height: 29vh; }
+}
+@media (min-width: 1100px) {
+  body::before { background: #193e3320; }
+  #app { border-inline: 1px solid #e5eadf88; }
+}

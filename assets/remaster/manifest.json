@@ -1,0 +1,331 @@
+{
+  "version": 1,
+  "source": "Tuplet_Bread_Workshop_3D.zip",
+  "assets": [
+    {
+      "name": "cutting_board_background",
+      "group": "backgrounds",
+      "image": "assets/remaster/images/backgrounds/cutting_board_background.webp",
+      "model": "assets/remaster/models/backgrounds/cutting_board_background.glb",
+      "imageSize": [
+        1408,
+        792
+      ],
+      "imageBytes": 116618,
+      "modelBytes": 442900
+    },
+    {
+      "name": "workshop_mobile",
+      "group": "backgrounds",
+      "image": "assets/remaster/images/backgrounds/workshop_mobile.webp",
+      "model": "assets/remaster/models/backgrounds/workshop_mobile.glb",
+      "imageSize": [
+        792,
+        1408
+      ],
+      "imageBytes": 205052,
+      "modelBytes": 1521436
+    },
+    {
+      "name": "workshop_wide",
+      "group": "backgrounds",
+      "image": "assets/remaster/images/backgrounds/workshop_wide.webp",
+      "model": "assets/remaster/models/backgrounds/workshop_wide.glb",
+      "imageSize": [
+        1408,
+        792
+      ],
+      "imageBytes": 224390,
+      "modelBytes": 1863732
+    },
+    {
+      "name": "bakery_exterior",
+      "group": "facilities",
+      "image": "assets/remaster/images/facilities/bakery_exterior.webp",
+      "model": "assets/remaster/models/facilities/bakery_exterior.glb",
+      "imageSize": [
+        720,
+        609
+      ],
+      "imageBytes": 88782,
+      "modelBytes": 1523156
+    },
+    {
+      "name": "bakery_oven",
+      "group": "facilities",
+      "image": "assets/remaster/images/facilities/bakery_oven.webp",
+      "model": "assets/remaster/models/facilities/bakery_oven.glb",
+      "imageSize": [
+        648,
+        720
+      ],
+      "imageBytes": 73510,
+      "modelBytes": 931412
+    },
+    {
+      "name": "bread_shelf",
+      "group": "facilities",
+      "image": "assets/remaster/images/facilities/bread_shelf.webp",
+      "model": "assets/remaster/models/facilities/bread_shelf.glb",
+      "imageSize": [
+        700,
+        720
+      ],
+      "imageBytes": 110390,
+      "modelBytes": 1033168
+    },
+    {
+      "name": "cutting_workbench",
+      "group": "facilities",
+      "image": "assets/remaster/images/facilities/cutting_workbench.webp",
+      "model": "assets/remaster/models/facilities/cutting_workbench.glb",
+      "imageSize": [
+        720,
+        503
+      ],
+      "imageBytes": 65972,
+      "modelBytes": 727636
+    },
+    {
+      "name": "01_bread_loaf",
+      "group": "objects",
+      "image": "assets/remaster/images/objects/01_bread_loaf.webp",
+      "model": "assets/remaster/models/objects/01_bread_loaf.glb",
+      "imageSize": [
+        448,
+        319
+      ],
+      "imageBytes": 12336,
+      "modelBytes": 304976
+    },
+    {
+      "name": "02_bread_slice",
+      "group": "objects",
+      "image": "assets/remaster/images/objects/02_bread_slice.webp",
+      "model": "assets/remaster/models/objects/02_bread_slice.glb",
+      "imageSize": [
+        448,
+        428
+      ],
+      "imageBytes": 20032,
+      "modelBytes": 599836
+    },
+    {
+      "name": "03_cutting_board",
+      "group": "objects",
+      "image": "assets/remaster/images/objects/03_cutting_board.webp",
+      "model": "assets/remaster/models/objects/03_cutting_board.glb",
+      "imageSize": [
+        448,
+        259
+      ],
+      "imageBytes": 12974,
+      "modelBytes": 315576
+    },
+    {
+      "name": "04_bread_knife",
+      "group": "objects",
+      "image": "assets/remaster/images/objects/04_bread_knife.webp",
+      "model": "assets/remaster/models/objects/04_bread_knife.glb",
+      "imageSize": [
+        448,
+        118
+      ],
+      "imageBytes": 8426,
+      "modelBytes": 221432
+    },
+    {
+      "name": "05_order_ticket",
+      "group": "objects",
+      "image": "assets/remaster/images/objects/05_order_ticket.webp",
+      "model": "assets/remaster/models/objects/05_order_ticket.glb",
+      "imageSize": [
+        403,
+        448
+      ],
+      "imageBytes": 21558,
+      "modelBytes": 360388
+    },
+    {
+      "name": "06_recipe_book",
+      "group": "objects",
+      "image": "assets/remaster/images/objects/06_recipe_book.webp",
+      "model": "assets/remaster/models/objects/06_recipe_book.glb",
+      "imageSize": [
+        448,
+        299
+      ],
+      "imageBytes": 18764,
+      "modelBytes": 274452
+    },
+    {
+      "name": "07_flour_jar",
+      "group": "objects",
+      "image": "assets/remaster/images/objects/07_flour_jar.webp",
+      "model": "assets/remaster/models/objects/07_flour_jar.glb",
+      "imageSize": [
+        298,
+        448
+      ],
+      "imageBytes": 20536,
+      "modelBytes": 176980
+    },
+    {
+      "name": "button_play",
+      "group": "ui",
+      "image": "assets/remaster/images/ui/button_play.webp",
+      "model": "assets/remaster/models/ui/button_play.glb",
+      "imageSize": [
+        192,
+        192
+      ],
+      "imageBytes": 8744,
+      "modelBytes": 227488
+    },
+    {
+      "name": "button_settings",
+      "group": "ui",
+      "image": "assets/remaster/images/ui/button_settings.webp",
+      "model": "assets/remaster/models/ui/button_settings.glb",
+      "imageSize": [
+        192,
+        192
+      ],
+      "imageBytes": 9590,
+      "modelBytes": 395328
+    },
+    {
+      "name": "button_sound",
+      "group": "ui",
+      "image": "assets/remaster/images/ui/button_sound.webp",
+      "model": "assets/remaster/models/ui/button_sound.glb",
+      "imageSize": [
+        192,
+        192
+      ],
+      "imageBytes": 9416,
+      "modelBytes": 264676
+    },
+    {
+      "name": "order_listen",
+      "group": "ui",
+      "image": "assets/remaster/images/ui/order_listen.webp",
+      "model": "assets/remaster/models/ui/order_listen.glb",
+      "imageSize": [
+        134,
+        192
+      ],
+      "imageBytes": 4138,
+      "modelBytes": 658292
+    },
+    {
+      "name": "order_score",
+      "group": "ui",
+      "image": "assets/remaster/images/ui/order_score.webp",
+      "model": "assets/remaster/models/ui/order_score.glb",
+      "imageSize": [
+        134,
+        192
+      ],
+      "imageBytes": 4134,
+      "modelBytes": 801360
+    },
+    {
+      "name": "order_voice",
+      "group": "ui",
+      "image": "assets/remaster/images/ui/order_voice.webp",
+      "model": "assets/remaster/models/ui/order_voice.glb",
+      "imageSize": [
+        134,
+        192
+      ],
+      "imageBytes": 3834,
+      "modelBytes": 698020
+    },
+    {
+      "name": "recipe_card",
+      "group": "ui",
+      "image": "assets/remaster/images/ui/recipe_card.webp",
+      "model": "assets/remaster/models/ui/recipe_card.glb",
+      "imageSize": [
+        144,
+        192
+      ],
+      "imageBytes": 4306,
+      "modelBytes": 725176
+    },
+    {
+      "name": "stamp_complete",
+      "group": "ui",
+      "image": "assets/remaster/images/ui/stamp_complete.webp",
+      "model": "assets/remaster/models/ui/stamp_complete.glb",
+      "imageSize": [
+        192,
+        192
+      ],
+      "imageBytes": 9520,
+      "modelBytes": 377824
+    },
+    {
+      "name": "stamp_master",
+      "group": "ui",
+      "image": "assets/remaster/images/ui/stamp_master.webp",
+      "model": "assets/remaster/models/ui/stamp_master.glb",
+      "imageSize": [
+        192,
+        192
+      ],
+      "imageBytes": 8948,
+      "modelBytes": 396808
+    },
+    {
+      "name": "timer_counting",
+      "group": "character",
+      "image": "assets/remaster/images/character/timer_counting.webp",
+      "model": "assets/remaster/models/character/timer_counting.glb",
+      "imageSize": [
+        267,
+        320
+      ],
+      "imageBytes": 19216,
+      "modelBytes": 525956
+    },
+    {
+      "name": "timer_happy",
+      "group": "character",
+      "image": "assets/remaster/images/character/timer_happy.webp",
+      "model": "assets/remaster/models/character/timer_happy.glb",
+      "imageSize": [
+        267,
+        320
+      ],
+      "imageBytes": 19294,
+      "modelBytes": 502312
+    },
+    {
+      "name": "timer_normal",
+      "group": "character",
+      "image": "assets/remaster/images/character/timer_normal.webp",
+      "model": "assets/remaster/models/character/timer_normal.glb",
+      "imageSize": [
+        267,
+        320
+      ],
+      "imageBytes": 19094,
+      "modelBytes": 516556
+    },
+    {
+      "name": "timer_puzzled",
+      "group": "character",
+      "image": "assets/remaster/images/character/timer_puzzled.webp",
+      "model": "assets/remaster/models/character/timer_puzzled.glb",
+      "imageSize": [
+        267,
+        320
+      ],
+      "imageBytes": 19376,
+      "modelBytes": 556460
+    }
+  ],
+  "breadSurface": "assets/remaster/images/objects/bread-surface.webp"
+}
